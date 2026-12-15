@@ -8,7 +8,7 @@ permissions:
 jobs:
   qa:
     if: github.ref_name == 'lm-web-optimization-v1'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
