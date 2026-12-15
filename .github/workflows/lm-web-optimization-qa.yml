@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -20,12 +22,33 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.55.0
-      - run: npx playwright install --with-deps chromium webkit
+      - id: browsers
+        run: npx playwright install --with-deps chromium webkit
       - name: Browser QA (local only)
         run: |
           python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/lm-candidate >/tmp/lm-http.log 2>&1 &
           for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node .github/qa/web-optimization-v1.mjs
+      - name: Visual comparison against locked baseline (local only)
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: |
+          mkdir -p /tmp/lm-baseline /tmp/lm-visual
+          git archive 0641b937db6393b03a6c89b7ed19f237c5103162 | tar -x -C /tmp/lm-baseline
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lm-baseline >/tmp/lm-baseline.log 2>&1 &
+          python -m http.server 8767 --bind 127.0.0.1 --directory /tmp/lm-candidate >/tmp/lm-candidate.log 2>&1 &
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null && curl -fsS http://127.0.0.1:8767/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/qa/web-optimization-visual.mjs
+      - name: Store comparison screenshots (not deployed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lm-web-visual-comparison
+          path: /tmp/lm-visual/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Store candidate and image report (not deployed)
         if: always()
         uses: actions/upload-artifact@v4
