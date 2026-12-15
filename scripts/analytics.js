@@ -67,5 +67,12 @@
   };
 
   window.LMAnalytics = Object.freeze({ track, context });
+  // Local event layer only; no provider or network transport.
+  const allowedClicks = new Set(['qualification_cta_click','checkout_mensal','checkout_trimestral','checkout_semestral','checkout_recomeco','whatsapp_presencial_2x','whatsapp_presencial_3x','whatsapp_presencial']);
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target.closest('[data-track]') : null;
+    const name = target?.dataset.track;
+    if (allowedClicks.has(name)) track(name);
+  });
   track('page_view');
 })();

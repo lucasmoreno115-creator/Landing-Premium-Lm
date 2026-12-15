@@ -1,0 +1,36 @@
+name: LM Web Optimization QA (no deploy)
+on:
+  push:
+    branches: [lm-web-optimization-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.ref_name == 'lm-web-optimization-v1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python .github/qa/prepare-optimized-site.py /tmp/lm-candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.55.0
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser QA (local only)
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/lm-candidate >/tmp/lm-http.log 2>&1 &
+          for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node .github/qa/web-optimization-v1.mjs
+      - name: Store candidate and image report (not deployed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lm-web-optimization-candidate
+          path: /tmp/lm-candidate/
+          if-no-files-found: warn
+          retention-days: 7

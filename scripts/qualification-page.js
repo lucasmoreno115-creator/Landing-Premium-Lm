@@ -4,7 +4,7 @@ const dialog=document.getElementById('qualification-dialog');
 if(!dialog)return;
 const analytics=window.LMAnalytics||{track:()=>{}};
 const analyticsSafe=(event,data)=>analytics.track(event,data);
-const source=new URLSearchParams(location.search).get('source')||'page';
+const source=new URLSearchParams(location.search).get('source')==='inicio'?'inicio':'page';
   const steps = [...dialog.querySelectorAll('[data-step]')];
   const answers = { name: '', objective: '', deadline: '' };
   const nameInput = document.getElementById('qualification-name');
@@ -16,11 +16,12 @@ const source=new URLSearchParams(location.search).get('source')||'page';
   const recomeco = document.getElementById('qualification-recomeco');
   let step = 1;
 
-  function render() {
+  function render(moveFocus = true) {
     steps.forEach(section => { section.hidden = Number(section.dataset.step) !== step; });
     progressLabel.textContent = step === 4 ? 'Concluído' : step + ' de 3';
     progressBar.style.width = (step === 4 ? 100 : step * 100 / 3) + '%';
-    window.scrollTo({top:0,behavior:"auto"});
+    window.scrollTo({top:0,behavior:"instant"});
+    if (moveFocus) steps.find(section => Number(section.dataset.step) === step)?.querySelector("h2")?.focus({preventScroll:true});
   }
 
   function reset() {
@@ -59,7 +60,7 @@ const source=new URLSearchParams(location.search).get('source')||'page';
   dialog.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.answer;
     answers[key] = button.dataset.value;
-    analyticsSafe('qualification_q' + step + '_answered', { source, answer: button.dataset.value });
+    analyticsSafe('qualification_q' + step + '_answered', { source });
     if (step === 3) finish();
     else { step += 1; render(); }
   }));
@@ -73,5 +74,12 @@ const source=new URLSearchParams(location.search).get('source')||'page';
   online?.addEventListener('click', () => analyticsSafe('online_details_click', { source }));
   recomeco?.addEventListener('click', () => analyticsSafe('recomeco_inquiry_click', { source }));
 
-render();
+const flow = document.getElementById("qualification-flow");
+const fallback = document.getElementById("qualification-fallback");
+if (flow && fallback) {
+  flow.hidden = false;
+  render(false);
+  fallback.hidden = true;
+  analyticsSafe("qualification_started", { source });
+} else { render(false); }
 })();

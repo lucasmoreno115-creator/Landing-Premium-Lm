@@ -34,3 +34,7 @@
 .conversion__offer p{margin:0 0 1rem;line-height:1.6;color:var(--color-text-muted)}
 .conversion__offer .button{display:inline-flex;max-width:100%;white-space:normal;text-align:center}
 .conversion-dialog{overflow-y:auto}
+
+/* LM Web Optimization V1 */
+.conversion__back{min-height:44px;padding-block:8px}
+#qualification-flow[hidden],#qualification-fallback[hidden]{display:none}
