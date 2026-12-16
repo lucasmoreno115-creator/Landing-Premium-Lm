@@ -46,4 +46,7 @@ for(const engine of [chromium,webkit]){
 }
 await writeFile(dir+'/report.json',JSON.stringify(report,null,2));
 await writeFile(dir+'/index.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LM — Comparação visual</title><style>body{font:16px system-ui;margin:24px;color:#17324d;background:#f4f2ed} .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}figure{margin:0}img{display:block;max-width:100%;height:auto}h2{margin-top:32px}figcaption{font-weight:bold;margin-bottom:8px}</style><h1>LM — Comparação visual</h1><p>Capturas reais de navegador, lado a lado. Revisão humana de fidelidade visual ainda necessária.</p>'+rows.join('')+'</html>');
-if(report.some(p=>p.imageFailures||p.horizontalOverflow))process.exitCode=1;
+// Home composition is locked: fail on unintended geometry changes, not just overflow.
+const homeRegressions = report.filter(p=>p.route==='index.html' && (Math.abs(p.deltaHeight)>2 || p.original.images.length!==p.candidate.images.length || p.candidate.images.some((img,i)=>{const orig=p.original.images[i];return !orig||Math.abs(img.height-orig.height)>2||Math.abs(img.width-orig.width)>2})));
+console.log('Home geometry regressions: '+JSON.stringify(homeRegressions.map(p=>({engine:p.engine,width:p.width,deltaHeight:p.deltaHeight}))));
+if(homeRegressions.length||report.some(p=>p.imageFailures||p.horizontalOverflow))process.exitCode=1;

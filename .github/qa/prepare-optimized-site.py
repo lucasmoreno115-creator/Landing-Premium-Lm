@@ -39,7 +39,7 @@ for filename in ["hero-lucas.jpg","resultado-1.jpg","resultado-2.jpg","resultado
         tag = tag[:-1] + f' width="{im.width}" height="{im.height}">'
         html = html[:matches[0].start()] + f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">{tag}</picture>' + html[matches[0].end():]
         report.append({"original":filename,"original_bytes":src.stat().st_size,"variants":[{"path":n,"width":w,"bytes":b} for n,w,b in candidates]})
-html = html.replace("</style>",".portrait picture{display:block;width:100%;height:100%}.result picture{display:block}</style>",1)
+html = html.replace("</style>",".portrait picture{position:absolute;inset:0;display:block;width:100%;height:100%}.portrait picture img{width:100%;height:100%}.result picture{display:block;width:100%}.result picture img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}</style>",1)
 (DEST / "index.html").write_text(html,encoding="utf-8")
 (DEST / "image-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
 print(json.dumps(report,indent=2))
