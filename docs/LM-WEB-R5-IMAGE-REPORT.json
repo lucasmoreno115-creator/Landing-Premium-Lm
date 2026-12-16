@@ -1,0 +1,112 @@
+[
+  {
+    "original": "hero-lucas.jpg",
+    "original_bytes": 1040462,
+    "variants": [
+      {
+        "path": "hero-lucas-480.webp",
+        "width": 480,
+        "bytes": 9488
+      },
+      {
+        "path": "hero-lucas-800.webp",
+        "width": 800,
+        "bytes": 21126
+      },
+      {
+        "path": "hero-lucas-1200.webp",
+        "width": 1200,
+        "bytes": 40602
+      },
+      {
+        "path": "hero-lucas-1366.webp",
+        "width": 1366,
+        "bytes": 48682
+      }
+    ]
+  },
+  {
+    "original": "resultado-1.jpg",
+    "original_bytes": 134599,
+    "variants": [
+      {
+        "path": "resultado-1-400.webp",
+        "width": 400,
+        "bytes": 22352
+      },
+      {
+        "path": "resultado-1-720.webp",
+        "width": 720,
+        "bytes": 45218
+      },
+      {
+        "path": "resultado-1-1080.webp",
+        "width": 1080,
+        "bytes": 73412
+      }
+    ]
+  },
+  {
+    "original": "resultado-2.jpg",
+    "original_bytes": 182066,
+    "variants": [
+      {
+        "path": "resultado-2-400.webp",
+        "width": 400,
+        "bytes": 31008
+      },
+      {
+        "path": "resultado-2-720.webp",
+        "width": 720,
+        "bytes": 65202
+      },
+      {
+        "path": "resultado-2-1080.webp",
+        "width": 1080,
+        "bytes": 105620
+      }
+    ]
+  },
+  {
+    "original": "resultado-3.jpg",
+    "original_bytes": 208464,
+    "variants": [
+      {
+        "path": "resultado-3-400.webp",
+        "width": 400,
+        "bytes": 27386
+      },
+      {
+        "path": "resultado-3-720.webp",
+        "width": 720,
+        "bytes": 62894
+      },
+      {
+        "path": "resultado-3-1080.webp",
+        "width": 1080,
+        "bytes": 105250
+      }
+    ]
+  },
+  {
+    "original": "resultado-4.png",
+    "original_bytes": 1847517,
+    "variants": [
+      {
+        "path": "resultado-4-400.webp",
+        "width": 400,
+        "bytes": 33862
+      },
+      {
+        "path": "resultado-4-720.webp",
+        "width": 720,
+        "bytes": 79450
+      },
+      {
+        "path": "resultado-4-1080.webp",
+        "width": 1080,
+        "bytes": 128720
+      }
+    ]
+  }
+]
