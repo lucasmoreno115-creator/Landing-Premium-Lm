@@ -1,0 +1,7 @@
+# QA R5 — Release Candidate & Commercial Validation
+Approved source: run 49745820584, artifact 16974677718, commit ec06c03b1632ecd58ca837a35fafe7d721718192.
+ZIP SHA-256 verified locally: bdfd505ab49bb96c54ee29323daeb66c1e2a94cf4c9ed6b782f71f95b6af1c4b.
+Manifest fixes 41 exact files. One-time, branch-only, non-force integration of 16 WebP files, approved index and image report. No deploy. QA runs against bytes read from integrated Git commit, not regenerated.
+Commercial: body text and payment/WhatsApp links of all 3 service pages compared to main 0641b937db6393b03a6c89b7ed19f237c5103162, no changes. Current monthly R$229.90; quarterly R$600; semiannual R$1080; presencial R$560/R$840; Recomeço R$59.90. Discounts 13.0% and 21.7% valid on upfront totals. Checkout content inaccessible via available web access; do not treat as verified. Monthly current fca58fca vs historical d8751e51 requires owner confirmation. Historical installment terms not current proof. No prices changed.
+Analytics: local dataLayer/sessionStorage/custom event, no transport configured in analytics.js. UTM, referrer host, viewport, page and session ID recorded; UTM can contain personal information if misused. No provider selected; do not claim completed conversions or LGPD compliance. External Google Fonts and external checkout are separate data flows. Manual privacy review and physical Safari/VoiceOver checks remain.
+R5 approval requires verified integrated commit and all prior automated gates. Release publication remains blocked pending commercial/manual checks and explicit approval.
