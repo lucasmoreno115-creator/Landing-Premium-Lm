@@ -36,7 +36,7 @@ section.content{padding:68px 0}.section-title{font-family:Georgia,serif;font-siz
 <meta property="og:image:alt" content="Lucas Moreno em ambiente profissional">
 <meta name="twitter:card" content="summary_large_image">
 <script src="scripts/analytics.js" defer></script>
-</head>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="styles/privacy.css"></head>
 <body>
 <header class="top"><div class="wrap"><a class="brand-lm" href="index.html" aria-label="LM | LUCAS MORENO, voltar ao início">LM | LUCAS MORENO</a><a class="back" href="index.html">← Voltar ao início</a></div></header>
 <main>
@@ -63,16 +63,6 @@ section.content{padding:68px 0}.section-title{font-family:Georgia,serif;font-siz
 <li>Não há atendimento nem reposição de sessões que coincidam com feriados previamente informados.</li>
 </ul><p class="note">As condições de contratação, pagamento, cancelamento e eventuais situações excepcionais devem ser esclarecidas e formalizadas antes do início do serviço.</p></div></div></section>
 <section class="final" aria-labelledby="final-title"><div class="wrap"><span class="eyebrow">Próximo passo</span><h2 class="section-title" id="final-title">Vamos encontrar um horário para você?</h2><p>Me conte quais dias e horários funcionam melhor. Vamos verificar a disponibilidade e combinar o local do atendimento em Jaú.</p><a class="cta" data-plan="indefinido" data-track="whatsapp_presencial" href="https://wa.me/5514991174500">Conversar pelo WhatsApp</a></div></section>
-</main><footer class="foot"><div class="wrap">© Lucas Moreno · Atendimento Presencial LM · Jaú/SP</div></footer>
-<script>
-(function(){
-document.querySelectorAll('[data-plan]').forEach(link=>{
-const plano=link.dataset.plan;
-const parts=['Olá, Lucas! Vim pela página de Atendimento Presencial LM.','Tenho interesse no plano '+(plano==='indefinido'?'presencial':plano)+'.'];
-parts.push('Gostaria de saber como começar.');
-parts.push('Gostaria de consultar a disponibilidade de horários em Jaú.');
-link.href='https://wa.me/5514991174500?text='+encodeURIComponent(parts.join(' '));
-});
-})();
-</script>
+</main><footer class="foot"><div class="wrap">© Lucas Moreno · Atendimento Presencial LM · Jaú/SP<span class="lm-privacy-sep" aria-hidden="true"> · </span><a class="lm-privacy-link" href="privacidade.html">Privacidade</a></div></footer>
+<script src="scripts/presencial-links.js" defer></script>
 </body></html>

@@ -1,0 +1,5 @@
+/* LM: small, accessible privacy link; no commercial layout changes. */
+.lm-privacy-link{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.lm-privacy-link:focus-visible,.lm-privacy-note a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lm-privacy-note{font-size:.875rem;line-height:1.5;color:#47565e;margin:12px 0 0}
+.lm-privacy-note a{color:#17324d;text-decoration:underline}

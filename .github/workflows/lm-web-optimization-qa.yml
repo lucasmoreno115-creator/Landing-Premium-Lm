@@ -6,56 +6,20 @@ on:
 permissions:
   contents: read
 jobs:
-  integrate:
-    if: github.ref_name == 'lm-web-optimization-v1' && github.event_name == 'push' && contains(github.event.head_commit.message, '[integrate-approved-r4]')
+  qa:
+    if: github.ref_name == 'lm-web-optimization-v1'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      actions: read
-    outputs:
-      integrated_sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
-      - name: Guard one-time integration
-        run: |
-          test "$GITHUB_REF" = refs/heads/lm-web-optimization-v1
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = ec06c03b1632ecd58ca837a35fafe7d721718192
-          test "$(git ls-remote origin refs/heads/lm-web-optimization-v1 | cut -f1)" = "$GITHUB_SHA"
-      - uses: actions/download-artifact@v4
-        with:
-          name: lm-web-optimization-candidate
-          run-id: 49745820584
-          github-token: ${{ github.token }}
-          path: /tmp/lm-r4-approved
-      - name: Verify exact approved bytes and stage only allowed files
-        run: python3 .github/qa/web-optimization-r5.py integrate /tmp/lm-r4-approved
-      - name: Commit only to isolated branch
-        id: commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "QA R5: integrate approved R4.1 assets (no deploy)"
-          git push origin HEAD:refs/heads/lm-web-optimization-v1
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-  qa:
-    needs: integrate
-    if: ${{ always() && !cancelled() && github.ref_name == 'lm-web-optimization-v1' && (needs.integrate.result == 'success' || needs.integrate.result == 'skipped') }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.integrate.outputs.integrated_sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify and serve tracked release files (no regeneration)
-        run: python .github/qa/web-optimization-r5.py prepare /tmp/lm-candidate
+        run: python .github/qa/web-optimization-r6.py /tmp/lm-candidate
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -90,6 +54,20 @@ jobs:
             sleep 1
           done
           node .github/qa/web-optimization-r4.mjs
+      - name: R6 privacy and security headers (local only)
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: |
+          python .github/qa/r6-header-server.py /tmp/lm-candidate >/tmp/lm-r6-http.log 2>&1 &
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8770/ >/dev/null && break; sleep 1; done
+          node .github/qa/web-optimization-r6.mjs
+      - name: Store R6 security and integrity reports (not deployed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lm-r6-security
+          path: /tmp/lm-r6-report/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Store R4 audit reports (not deployed)
         if: always()
         uses: actions/upload-artifact@v4

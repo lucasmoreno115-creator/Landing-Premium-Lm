@@ -94,13 +94,10 @@
     dialog.querySelectorAll('[data-summary]').forEach(node => {
       node.textContent = answers[node.dataset.summary] || '';
     });
-    const params = new URLSearchParams({
-      nome: answers.name, objetivo: answers.objective, prazo: answers.deadline
-    });
-    presencial.href = 'presencial.html?' + params.toString();
-    online.href = 'online.html?' + params.toString();
+    presencial.href = 'presencial.html';
+    online.href = 'online.html';
     title.textContent = answers.name + ', qual é seu principal objetivo?';
-    recomeco.href = 'recomeco.html?' + params.toString();
+    recomeco.href = 'recomeco.html';
     step = 4;
     completed = true;
     render();
@@ -120,7 +117,7 @@
 
   document.getElementById('qualification-name-form')?.addEventListener('submit', event => {
     event.preventDefault();
-    const value = nameInput.value.trim().replace(/\\s+/g, ' ').slice(0, 60);
+    const value = nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 60);
     if (!value) { nameInput.setCustomValidity('Informe seu nome.'); nameInput.reportValidity(); return; }
     nameInput.setCustomValidity('');
     answers.name = value;
@@ -134,7 +131,7 @@
   dialog.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.answer;
     answers[key] = button.dataset.value;
-    analyticsSafe('qualification_q' + step + '_answered', { source, answer: button.dataset.value });
+    analyticsSafe('qualification_q' + step + '_answered', { source });
     if (step === 3) finish();
     else { step += 1; render(); }
   }));
